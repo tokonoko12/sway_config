@@ -1,0 +1,67 @@
+set $mod Mod4
+
+# Monitor configuration
+output HDMI-A-1 mode 2560x1440@120Hz
+output eDP-1 mode 1920x1080@120Hz
+
+output HDMI-A-1 position 1920,0
+output eDP-1 position 0,0
+# Input configuration
+input type:touchpad {
+  dwt enabled
+	tap enabled
+	natural_scroll enabled
+	middle_emulation enabled
+}
+
+input type:keyboard {
+  # repeat_delay 200
+  # repeat_rate 40
+  xkb_options caps:swapescape
+}
+# Picture-in-picture windows
+for_window [title="Picture*"] floating enable
+for_window [title="Picture*"] sticky enable
+focus_follows_mouse no
+exec vicinae server
+exec awww-daemon
+exec /home/nav/.config/scripts/launch_bar
+default_border pixel 4
+default_floating_border pixel 2
+workspace 0 output eDP-1
+gaps outer 5
+gaps inner 2
+  # Applications
+  bindsym $mod+L exec vicinae toggle
+  bindsym $mod+Return exec kitty tmux new-session -A -s dev
+
+  # Window Management
+  bindsym $mod+W kill
+  bindsym $mod+F floating toggle
+  bindsym $mod+P sticky toggle
+  bindsym $mod+Left focus left
+  bindsym $mod+Right focus right
+  bindsym $mod+Up focus up
+  bindsym $mod+Down focus down
+
+  # Scripts
+  bindsym $mod+D exec grim -g "$(slurp)" - | wl-copy
+  bindsym Mod1+W exec vicinae "vicinae://extensions/sovereign/awww-switcher/wpgrid"
+  bindsym Mod1+B exec vicinae "vicinae://extensions/Gelei/bluetooth/devices"
+  bindsym Mod1+P exec vicinae "vicinae://extensions/mattisssa/spotify-player/togglePlayPause"
+  bindsym Mod1+A exec vicinae "vicinae://extensions/dagimg-dot/player-pilot/player-pilot"
+  bindsym Mod1+R exec ~/.config/scripts/launch_bar
+  bindsym Mod1+S exec /home/nav/.config/scripts/launch_tmux_session
+
+  # WorkSpace
+  bindsym $mod+1 workspace 1
+  bindsym $mod+2 workspace 2
+  bindsym $mod+3 workspace 3
+  bindsym $mod+4 workspace 4
+  bindsym $mod+0 workspace 0
+
+  bindsym $mod+Shift+1 move container to workspace 1
+  bindsym $mod+Shift+2 move container to workspace 2
+  bindsym $mod+Shift+3 move container to workspace 3
+  bindsym $mod+Shift+4 move container to workspace 4
+  bindsym $mod+Shift+0 move container to workspace 0
